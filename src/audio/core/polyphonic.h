@@ -145,6 +145,16 @@ namespace nap
             int getBusyVoiceCount() const;
 
             /**
+             * @return the total number of voices in the voice pool.
+             */
+            int getVoiceCount() const { return mVoices.size(); }
+
+            /**
+             * @return the voice at the given index in the voice pool.
+             */
+            VoiceInstance& getVoice(int index) { return *mVoices[index]; }
+
+            /**
              * Fills a map with the AudioObjectInstances with a certain name for each voice.
              * This function can be used at init to gather the AudioObjectInstances from the voices that will be manipulated at runtime.
              * This makes sure the string lookup within the voices is done only once at init.
