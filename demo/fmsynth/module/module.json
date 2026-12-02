@@ -4,6 +4,7 @@
     "RequiredModules": [
         "napparameter",
         "napmidi",
+        "naprtmidi",
         "napaudioadvanced"
     ],
     "WindowsDllSearchPaths": []
