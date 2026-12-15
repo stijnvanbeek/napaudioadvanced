@@ -49,6 +49,11 @@ namespace nap
 				cf = 1 - powVec(real(math::E), real(-math::PIX2) * c);
 			}
 
+			void clear()
+			{
+				output = { 0.f };
+			}
+
 		private:
 			std::atomic<real> cf = { 0.f };
 			real output = { 0.f };
@@ -93,10 +98,16 @@ namespace nap
 				b1 = x;
 			}
 
+			void clear()
+			{
+				previousInput = { 0.f };
+				output = { 0.f };
+			}
+
 		private:
-			std::atomic<real> a0 = { 1.0 };
-			std::atomic<real> a1 = { 0.f };
-			std::atomic<real> b1 = { 0.f };
+			real a0 = { 1.0 };
+			real a1 = { 0.f };
+			real b1 = { 0.f };
 			real output = { 0.f };
 			real previousInput = { 0.f };
 		};
